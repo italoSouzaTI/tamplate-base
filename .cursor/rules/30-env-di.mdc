@@ -1,0 +1,17 @@
+---
+description: Regras de env (Expo extra + zod) e DI (container)
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+## Env
+
+- Variáveis devem vir de `app.config.ts` via `config.extra`.
+- Em runtime, sempre ler/validar via `src/infra/config/env.ts` (zod).
+- Não commitar `.env` (usar `.env.example`).
+
+## DI
+
+- Container deve ser criado em `src/infra/di/createContainer.ts`.
+- `AppContainerProvider` é a fonte de verdade de dependências no app.
+- Para testes, preferir injetar `container` no provider (evita mocks globais).

@@ -1,0 +1,21 @@
+---
+description: Regras gerais do projeto (Expo + MVVM + React Query + Axios)
+alwaysApply: true
+---
+
+## Linguagem e estilo
+
+- Responda e escreva **em português**.
+- Seja **objetivo**: explique o mínimo necessário e foque em ações concretas.
+
+## Padrões obrigatórios do projeto
+
+- **Arquitetura**: MVVM por feature.
+- **Chamadas de dados**: **React Query** (server-state) + **Axios** (HTTP).
+- **DI**: dependências obtidas via `useAppContainer()` (Context) e factories em `src/infra/di/`.
+- **Env**: ler via `extra` do Expo e validar com `zod` (`src/infra/config/env.ts`).
+
+## Qualidade (sempre)
+
+- Manter `yarn lint` e `yarn  test` passando.
+- Não introduzir atalhos que quebrem as regras do `README.md`.

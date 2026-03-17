@@ -1,0 +1,33 @@
+---
+description: UI com Atomic Design (atoms/molecules/organisms/templates) alinhado ao MVVM
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+## Objetivo
+Padronizar a UI usando **Atomic Design** sem quebrar a arquitetura **MVVM por feature**.
+
+## Onde ficam os componentes
+- **Shared UI (reutilizável)**: `src/shared/ui/`
+  - `atoms/`: componentes básicos (ex.: `Text`, `Button`, `Icon`, `Spacer`)
+  - `molecules/`: combinação simples de atoms (ex.: `FormField`, `CardHeader`)
+  - `organisms/`: blocos maiores (ex.: `LoginForm`, `ProfileHeader`)
+  - `templates/`: layout de tela (ex.: `ScreenTemplate`)
+
+- **UI de feature (específica)**: `src/features/<feature>/ui/`
+  - Pode consumir `src/shared/ui/**`
+  - Não deve exportar componentes como “shared” sem necessidade real
+
+## Regras (obrigatórias)
+- **UI não chama HTTP**: nada de `axios`/`fetch` em `ui/`, `shared/ui/`.
+- **UI não importa `src/infra/**`**.
+- **Estado remoto** vem do ViewModel via React Query.
+- **Componentes atômicos são “burros”**:
+  - `atoms/` e `molecules/` preferem ser **controlados por props**
+  - Evitar side-effects e acesso a container/React Query diretamente
+- **Organisms/Templates** podem receber callbacks e estados, mas seguem sem acessar `infra/`.
+
+## Nomenclatura
+- `PascalCase` para componentes (`PrimaryButton.tsx`)
+- Export nomeado preferencial (ex.: `export function PrimaryButton() {}`)
+

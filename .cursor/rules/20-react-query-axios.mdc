@@ -1,0 +1,21 @@
+---
+description: Padrões de chamadas (React Query + Axios) e tratamento de erro
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+## React Query (obrigatório para chamadas)
+
+- Server-state deve ser feito via `@tanstack/react-query`.
+- ViewModel usa `useQuery`/`useMutation` e expõe `state/actions`.
+- `queryKey` deve ser estável e descritiva (ex.: `['home','greeting']`).
+
+## Axios (obrigatório para HTTP)
+
+- HTTP deve passar por um client Axios criado em `src/infra/http/axiosClient.ts`.
+- Centralize cross-cutting (auth header, refresh, logs) em **interceptors**.
+
+## Erros
+
+- Normalize/mapeie erros no nível infra (`toApiError`) e transforme em mensagem segura para UI.
+- ViewModel nunca deve retornar erro “cru” do Axios para a UI.

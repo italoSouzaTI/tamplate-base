@@ -1,0 +1,33 @@
+---
+description: Arquitetura MVVM por feature (contratos e dependências)
+globs: src/**/*.{ts,tsx}
+alwaysApply: true
+---
+
+## Estrutura de pastas (por feature)
+
+- `src/features/<feature>/ui`: View (telas/componentes)
+- `src/features/<feature>/view-model`: ViewModel (hooks `use<Screen>ViewModel`)
+- `src/features/<feature>/domain`: tipos/regras puras e interfaces
+- `src/features/<feature>/data`: DTOs/mappers/repos (implementações)
+
+## Regras de dependência
+
+- **UI (`ui/`)**
+  - Não chama Axios/HTTP diretamente.
+  - Não importa `src/infra/**`.
+  - Só consome `state` + `actions` do ViewModel.
+
+- **ViewModel (`view-model/`)**
+  - Pode usar **React Query** (`useQuery`, `useMutation`) para server-state.
+  - Obtém dependências via `useAppContainer()`.
+  - Expor API estável: `{ state, actions }`.
+
+- **Domain (`domain/`)**
+  - Sem React/React Native.
+  - Sem Axios/HTTP.
+  - Define contratos (ex.: `GreetingRepository`).
+
+- **Data (`data/`)**
+  - Implementa contratos do domínio.
+  - Converte DTO → domain antes de retornar.

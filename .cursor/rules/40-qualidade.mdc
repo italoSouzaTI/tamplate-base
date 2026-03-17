@@ -1,0 +1,16 @@
+---
+description: Qualidade e critérios (lint/format/test/commits)
+alwaysApply: true
+---
+
+## Lint/Format
+
+- Antes de finalizar alterações, garantir:
+  - `yarn  lint`
+  - `yarn test`
+- Respeitar `eslint.config.cjs` e `.prettierrc.json`.
+
+## Commits (Conventional Commits)
+
+- Mensagens devem seguir Conventional Commits (ex.: `feat(home): ...`, `fix(http): ...`).
+- Hooks (husky) + `lint-staged` não devem ser burlados.
